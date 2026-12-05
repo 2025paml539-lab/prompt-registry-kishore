@@ -16,9 +16,10 @@ models:
     base_url: https://api.groq.com/openai/v1
     api_key_env: GROQ_API_KEY
     model_id: openai/gpt-oss-20b
-    quantisation: provider default (not published by the provider)
-    hardware: Groq hosted inference (provider hardware not disclosed)
-    price_per_mtok: {input: null, output: null}   # fill in from the provider's price list on the run date; null prints n/a
+    quantisation: Groq TruePoint Numerics (reduced precision only where accuracy is unaffected, per the provider's model page)
+    hardware: Groq LPU hosted inference
+    price_per_mtok: {input: 0.17, output: 0.36}   # USD per million tokens, from the provider's model page for openai/gpt-oss-20b; the free plan was used, so the real cost is 0
+    min_interval_s: 22                             # free plan: 8,000 tokens per minute, 200,000 per day (provider rate-limit page)
 
   qwen3-8b:
     family: qwen

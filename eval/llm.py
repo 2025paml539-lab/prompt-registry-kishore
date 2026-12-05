@@ -70,16 +70,22 @@ class OpenAICompat:
         self.key = os.environ.get(key_env, "") if key_env else ""
         if key_env and not self.key:
             raise ApiError(f"environment variable {key_env} is not set (create your own key and export it; never put it in a file)")
+        self.min_interval = float(cfg.get("min_interval_s", 0))   # keeps a free-tier token-per-minute limit from being hit
+        self._last_call = 0.0
 
     def chat(self, messages: List[Dict[str, str]], params: Dict[str, Any]) -> ChatResult:
         payload = {"model": self.cfg["model_id"], "messages": messages, "temperature": params.get("temperature", 0.0),
                    "max_completion_tokens": params.get("max_tokens", 1500), "seed": params.get("seed", self.defaults.get("seed", 7))}
         if params.get("reasoning_effort"):
             payload["reasoning_effort"] = params["reasoning_effort"]
+        wait = self._last_call + self.min_interval - time.monotonic()
+        if wait > 0:
+            time.sleep(wait)
         t = time.perf_counter()
         r = _post(self.cfg["base_url"].rstrip("/") + "/chat/completions", payload, {"Authorization": f"Bearer {self.key}"},
                   self.defaults.get("timeout_s", 300), self.defaults.get("max_retries", 6))
         dt = time.perf_counter() - t
+        self._last_call = time.monotonic()
         msg = r["choices"][0]["message"]
         u = r.get("usage", {})
         return ChatResult(msg.get("content") or "", u.get("prompt_tokens", 0), u.get("completion_tokens", 0), dt, msg.get("reasoning") or "")
