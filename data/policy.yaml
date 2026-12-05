@@ -38,7 +38,6 @@ products:
 cibil:
   score_required: true        # R2: a CIBIL score must be on the application
   valid_range: [300, 900]
-  minimum_score: null         # no minimum score was set by the policy owner; only presence is checked
 
 repayment:
   max_missed_repayments: 10   # R3: more than this number, in total, means REJECTED
@@ -47,4 +46,3 @@ repayment:
 # Values the policy owner did not state and that were therefore set for this exercise:
 #   - the document lists above (standard documents for a housing loan; the mortgage loan adds a valuation report)
 #   - "10 times" is counted in total across all active loans, over the history given in the application
-#   - there is no minimum CIBIL score
