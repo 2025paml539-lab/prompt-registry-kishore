@@ -1,0 +1,38 @@
+{
+  "qwen3-8b": {
+    "model_id": "qwen3:8b",
+    "provider": "Ollama (self-hosted)",
+    "hardware": "BITS lab notebook, NVIDIA A100-SXM4-80GB",
+    "quantisation_declared": "read from Ollama at run time",
+    "seed": 7,
+    "temperature": 0.0,
+    "repair": true,
+    "date": "2026-12-05",
+    "prompt_version_arg": "all",
+    "cases": "all",
+    "ollama_reports": {
+      "quantization_level": "Q4_K_M",
+      "parameter_size": "8.2B",
+      "family": "qwen3",
+      "format": "gguf"
+    }
+  },
+  "deepseek-r1-14b": {
+    "model_id": "deepseek-r1:14b",
+    "provider": "Ollama (self-hosted)",
+    "hardware": "BITS lab notebook, NVIDIA A100-SXM4-80GB",
+    "quantisation_declared": "read from Ollama at run time",
+    "seed": 7,
+    "temperature": 0.0,
+    "repair": true,
+    "date": "2026-12-05",
+    "prompt_version_arg": "all",
+    "cases": "all",
+    "ollama_reports": {
+      "quantization_level": "Q4_K_M",
+      "parameter_size": "14.8B",
+      "family": "qwen2",
+      "format": "gguf"
+    }
+  }
+}

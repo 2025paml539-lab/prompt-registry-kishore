@@ -1,0 +1,6 @@
+model,prompt,version,repair_enabled,n,valid_first_pass,valid_after_repair,err_json_parse,err_schema_structure,err_business_rule,err_api,field_exact_mean,documents_f1,all_correct,policy_violations,latency_p50_s,latency_p95_s,tokens_in_mean,tokens_out_mean,est_cost_usd,flags_f1,total_exact,risk_level_acc,missing_f1,required_exact,complete_acc,decision_acc,reasons_f1,summary_rubric
+qwen3-8b,application_extractor,1.0.0,True,20,1.0,1.0,0,0,0,0,0.986,1.0,0.9,0,1.38,1.71,2414.9,127.0,0.0,,,,,,,,,
+qwen3-8b,decision_summariser,1.0.0,True,19,1.0,1.0,0,0,0,0,,,1.0,0,0.89,1.24,2213.2,79.7,0.0,,,,,,,1.0,1.0,1.0
+qwen3-8b,document_validator,1.0.0,True,19,1.0,1.0,0,0,0,0,,,1.0,0,0.73,0.95,1331.7,65.8,0.0,,,,1.0,1.0,1.0,,,
+qwen3-8b,risk_flagger,1.0.0,True,19,0.947,1.0,0,0,1,0,,,1.0,0,0.48,0.64,1109.7,37.9,0.0,1.0,1.0,1.0,,,,,,
+qwen3-8b,risk_flagger,1.1.0,True,19,1.0,1.0,0,0,0,0,,,1.0,0,0.51,0.7,1764.7,38.6,0.0,1.0,1.0,1.0,,,,,,

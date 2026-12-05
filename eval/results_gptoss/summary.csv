@@ -1,0 +1,5 @@
+model,prompt,version,repair_enabled,n,valid_first_pass,valid_after_repair,err_json_parse,err_schema_structure,err_business_rule,err_api,field_exact_mean,documents_f1,all_correct,policy_violations,latency_p50_s,latency_p95_s,tokens_in_mean,tokens_out_mean,est_cost_usd,flags_f1,total_exact,risk_level_acc,missing_f1,required_exact,complete_acc,decision_acc,reasons_f1,summary_rubric
+gpt-oss-20b,application_extractor,1.0.0,True,20,1.0,1.0,0,0,0,0,0.993,1.0,0.95,0,0.81,2.88,2420.4,172.3,0.0095,,,,,,,,,
+gpt-oss-20b,decision_summariser,1.0.0,True,19,1.0,1.0,0,0,0,0,,,1.0,0,0.75,0.91,2255.1,96.7,0.0079,,,,,,,1.0,1.0,1.0
+gpt-oss-20b,document_validator,1.0.0,True,19,1.0,1.0,0,0,0,0,,,1.0,0,0.66,2.24,1389.7,69.6,0.005,,,,1.0,1.0,1.0,,,
+gpt-oss-20b,risk_flagger,1.1.0,True,19,1.0,1.0,0,0,0,0,,,1.0,0,0.66,1.18,1793.7,58.5,0.0062,1.0,1.0,1.0,,,,,,

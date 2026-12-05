@@ -1,0 +1,14 @@
+{
+  "gpt-oss-20b": {
+    "model_id": "openai/gpt-oss-20b",
+    "provider": "Groq (hosted open-weight endpoint)",
+    "hardware": "Groq LPU hosted inference",
+    "quantisation_declared": "Groq TruePoint Numerics (reduced precision only where accuracy is unaffected, per the provider's model page)",
+    "seed": 7,
+    "temperature": 0.0,
+    "repair": true,
+    "date": "2026-12-05",
+    "prompt_version_arg": "latest",
+    "cases": "all"
+  }
+}

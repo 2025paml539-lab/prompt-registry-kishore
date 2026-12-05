@@ -26,11 +26,14 @@ policy.py, data/policy.yaml           the three rules, as data and as the refere
 data/cases.py, build_golden.py        the 20 cases and the script that derives their gold outputs from the policy
 data/golden_set.jsonl                 20 cases (difficulty and category tags, 8 edge or adversarial)
 data/DATA_STATEMENT.md                data handling statement
-eval/evaluate.py, metrics.py, llm.py  harness, metrics, clients;  eval/results/  per-case logs and summary.csv
+eval/evaluate.py, metrics.py, llm.py  harness, metrics, clients
+eval/results/                         qwen3-8b and deepseek-r1-14b, every prompt version: per-case logs, summary.csv, run_metadata.json
+eval/results_run2/                    qwen3-8b again with identical settings (repeatability)
+eval/results_gptoss/                  gpt-oss-20b on Groq, latest version of each prompt
 models/config.yaml                    provider, model id, quantisation and hardware of each model
 token_count.py                        proves the 4,000 total and the 500-per-prompt rules
 tests/                                offline tests with a fake model (no network, no GPU)
-report.pdf                            Part B report
+report.pdf                            Part B report (6 pages); sources and generator in report/ (make_tables.py, build_report.py)
 ```
 
 ## Setup

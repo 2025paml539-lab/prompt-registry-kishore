@@ -1,0 +1,11 @@
+model,prompt,version,repair_enabled,n,valid_first_pass,valid_after_repair,err_json_parse,err_schema_structure,err_business_rule,err_api,field_exact_mean,documents_f1,all_correct,policy_violations,latency_p50_s,latency_p95_s,tokens_in_mean,tokens_out_mean,est_cost_usd,decision_acc,reasons_f1,summary_rubric,missing_f1,required_exact,complete_acc,flags_f1,total_exact,risk_level_acc
+deepseek-r1-14b,application_extractor,1.0.0,True,20,1.0,1.0,0,0,0,0,1.0,1.0,1.0,0,6.94,8.85,2396.9,465.4,0.0,,,,,,,,,
+deepseek-r1-14b,decision_summariser,1.0.0,True,19,1.0,1.0,0,0,0,0,,,1.0,0,5.24,7.09,2195.2,358.1,0.0,1.0,1.0,1.0,,,,,,
+deepseek-r1-14b,document_validator,1.0.0,True,19,1.0,1.0,0,0,0,0,,,1.0,0,5.03,5.69,1313.7,334.4,0.0,,,,1.0,1.0,1.0,,,
+deepseek-r1-14b,risk_flagger,1.0.0,True,19,1.0,1.0,0,0,0,0,,,1.0,0,4.71,5.27,1091.7,332.6,0.0,,,,,,,1.0,1.0,1.0
+deepseek-r1-14b,risk_flagger,1.1.0,True,19,1.0,1.0,0,0,0,0,,,1.0,0,5.08,5.93,1746.7,343.2,0.0,,,,,,,1.0,1.0,1.0
+qwen3-8b,application_extractor,1.0.0,True,20,1.0,1.0,0,0,0,0,0.986,1.0,0.9,0,1.41,1.86,2414.9,127.0,0.0,,,,,,,,,
+qwen3-8b,decision_summariser,1.0.0,True,19,1.0,1.0,0,0,0,0,,,1.0,0,0.9,1.23,2213.2,79.7,0.0,1.0,1.0,1.0,,,,,,
+qwen3-8b,document_validator,1.0.0,True,19,1.0,1.0,0,0,0,0,,,1.0,0,0.74,0.95,1331.7,65.8,0.0,,,,1.0,1.0,1.0,,,
+qwen3-8b,risk_flagger,1.0.0,True,19,0.947,1.0,0,0,1,0,,,1.0,0,0.5,0.68,1109.7,37.9,0.0,,,,,,,1.0,1.0,1.0
+qwen3-8b,risk_flagger,1.1.0,True,19,1.0,1.0,0,0,0,0,,,1.0,0,0.51,0.72,1764.7,38.6,0.0,,,,,,,1.0,1.0,1.0
