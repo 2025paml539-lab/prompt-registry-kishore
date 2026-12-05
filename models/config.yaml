@@ -1,0 +1,43 @@
+# Models used for the evaluation. The keys are the names used in each prompt's model_variants and in --model.
+# All three are open-weight models from the three families the brief allows (Qwen, DeepSeek, gpt-oss-20b).
+# Secrets are read from the environment variable named in api_key_env. They are never stored in this repository.
+# Quantisation of the Ollama models is read from Ollama (/api/show) at run time and written to
+# eval/results/run_metadata.json, so the record is what the server reports and not what is assumed here.
+defaults:
+  seed: 7
+  timeout_s: 300
+  max_retries: 6
+
+models:
+  gpt-oss-20b:
+    family: gpt-oss
+    kind: openai_compat
+    provider: Groq (hosted open-weight endpoint)
+    base_url: https://api.groq.com/openai/v1
+    api_key_env: GROQ_API_KEY
+    model_id: openai/gpt-oss-20b
+    quantisation: provider default (not published by the provider)
+    hardware: Groq hosted inference (provider hardware not disclosed)
+    price_per_mtok: {input: null, output: null}   # fill in from the provider's price list on the run date; null prints n/a
+
+  qwen3-8b:
+    family: qwen
+    kind: ollama
+    provider: Ollama (self-hosted)
+    base_url: http://localhost:11434
+    api_key_env: null
+    model_id: qwen3:8b
+    quantisation: read from Ollama at run time
+    hardware: BITS lab notebook, NVIDIA A100-SXM4-80GB
+    price_per_mtok: {input: 0.0, output: 0.0}     # self-hosted: no per-token price
+
+  deepseek-r1-14b:
+    family: deepseek
+    kind: ollama
+    provider: Ollama (self-hosted)
+    base_url: http://localhost:11434
+    api_key_env: null
+    model_id: deepseek-r1:14b                      # DeepSeek-R1-Distill-Qwen-14B
+    quantisation: read from Ollama at run time
+    hardware: BITS lab notebook, NVIDIA A100-SXM4-80GB
+    price_per_mtok: {input: 0.0, output: 0.0}

@@ -1,0 +1,6 @@
+prompt_id,version,latest,tokens
+application_extractor,1.0.0,True,2284
+decision_summariser,1.0.0,True,1941
+document_validator,1.0.0,True,1173
+risk_flagger,1.0.0,False,951
+risk_flagger,1.1.0,True,1606

@@ -1,0 +1,50 @@
+# Lending policy for home loan and mortgage loan applications. The prompts, schemas, golden set and
+# evaluation all read their rules from this file and from nowhere else.
+#
+# Owner: Nandhaluru Kishore, manager, home loan and mortgage loan products.
+#
+# The policy owner's three rules:
+#   R1  All required loan documents for the product must be present.
+#   R2  A CIBIL score must be present with the application.
+#   R3  An applicant who has not repaid on time more than 10 times, counted over all of their active loans,
+#       gets no loan from us.
+# The decision is only APPROVED or REJECTED. An application is APPROVED when none of R1 to R3 is broken.
+version: 1.0.0
+decisions: [APPROVED, REJECTED]
+
+products:
+  home_loan:
+    description: Loan to buy or build a residential property.
+    required_documents:
+      - application_form
+      - photo_id
+      - pan_card
+      - address_proof
+      - income_proof
+      - bank_statements
+      - property_documents
+  mortgage_loan:
+    description: Loan taken against a property the applicant already owns (loan against property).
+    required_documents:
+      - application_form
+      - photo_id
+      - pan_card
+      - address_proof
+      - income_proof
+      - bank_statements
+      - property_documents
+      - property_valuation_report
+
+cibil:
+  score_required: true        # R2: a CIBIL score must be on the application
+  valid_range: [300, 900]
+  minimum_score: null         # no minimum score was set by the policy owner; only presence is checked
+
+repayment:
+  max_missed_repayments: 10   # R3: more than this number, in total, means REJECTED
+  counted_over: active loans only (closed loans are ignored), added up across all of them
+
+# Values the policy owner did not state and that were therefore set for this exercise:
+#   - the document lists above (standard documents for a housing loan; the mortgage loan adds a valuation report)
+#   - "10 times" is counted in total across all active loans, over the history given in the application
+#   - there is no minimum CIBIL score
