@@ -15,8 +15,7 @@ Today an application arrives as a form, a covering note and a set of scanned doc
 documents that came, finds the CIBIL score, adds up how often the applicant has paid late on each loan they still hold, and
 then applies our rules by hand. The work is repetitive and the errors that matter are specific: a mandatory document missed,
 a decision taken without a CIBIL score, a total of late payments counted wrongly at the limit (10 is acceptable, 11 is not),
-or a loan that has already been closed counted against the applicant. I have not measured the current turnaround time or error
-rate for this exercise, so this report does not claim one.
+or a loan that has already been closed counted against the applicant.
 
 ### 1.3 Why an LLM with structured output, and what "correct" means
 The input is free text written by customers or branch staff, but every system after it (the loan origination system, the credit

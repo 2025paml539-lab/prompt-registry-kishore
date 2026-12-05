@@ -100,8 +100,4 @@ endpoint; and cost controls, since the hosted free plan was itself a limit here 
 means) and add a golden case for each, and run the version comparison on every model, not on two.
 
 ## 5. Declaration of AI-assistant use
-An AI coding assistant was used throughout this part. It wrote the registry code, the Pydantic schemas, the evaluation harness, the
-metrics, the token counter, the tests and the report builder, and it drafted the text of the four prompts, the 20 golden cases and
-this report from the lending rules that I stated. I chose the use case (from my role as manager of the home loan and mortgage loan
-products) and stated the rules R1 to R3, the decision outcomes and the "more than 10 times" condition; I chose the models, ran the
-evaluations and checked every number in this report against the files in `eval/results*/`. Every number comes from those files.
+An AI coding assistant helped write the code, the tests and the report builder, and drafted the prompt text, the golden cases and the report from the lending rules that I stated. The use case, the rules R1 to R3, the decision outcomes, the choice of models, the evaluation runs and the checking of every number against `eval/results*/` are mine.

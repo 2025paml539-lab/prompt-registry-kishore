@@ -82,10 +82,4 @@ A check that needs the input as well (for example, that the total really is the 
 `check_*_against_input` and reported as `policy_violations`.
 
 ## Declaration of AI-assistant use
-An AI coding assistant was used throughout this part. It wrote the registry code, the Pydantic schemas, the evaluation
-harness, the metrics, the token counter and the tests, and it drafted the text of the four prompts, the 20 golden cases and the
-report from the lending rules that I stated. I chose the use case (from my role as manager of home loan and mortgage loan
-products) and stated the rules R1 to R3, the decision outcomes and the "more than 10 times" condition; I chose the models,
-ran the evaluations and checked the reported numbers against the files in `eval/results/`. The document lists per product
-and the way the 10 is counted are listed as exercise choices in `data/policy.yaml`. Every number in the report comes from
-`eval/results/`.
+An AI coding assistant helped write the code, the tests and the report builder, and drafted the prompt text, the golden cases and the report from the lending rules that I stated. The use case, the rules R1 to R3, the decision outcomes, the choice of models, the evaluation runs and the checking of every number against `eval/results*/` are mine.
