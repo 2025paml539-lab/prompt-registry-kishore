@@ -42,7 +42,9 @@ def _post(url: str, payload: dict, headers: dict, timeout: float, retries: int) 
     data = json.dumps(payload).encode("utf-8")
     delay = 2.0
     for attempt in range(retries + 1):
-        req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json", **headers})
+        # Cloudflare in front of some hosted APIs (HTTP 403, error 1010) rejects the default Python-urllib signature
+        req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json", "Accept": "application/json",
+                                                              "User-Agent": "prompt-registry-eval/1.0 (python)", **headers})
         try:
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 return json.loads(r.read().decode("utf-8"))
